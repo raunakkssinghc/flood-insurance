@@ -1,0 +1,2 @@
+claim_rows,distinct_ids,missing_county,missing_building_payment,zero_building_payment,incomplete_net_payment,records_with_recoveries
+10300,10300,1,448,1465,0,13
