@@ -1,0 +1,189 @@
+{
+  "snapshot": "23ebe790d5401656",
+  "loads": {
+    "claims": {
+      "rows": 10300,
+      "inserted": 0,
+      "updated": 0,
+      "seconds": 12.29
+    },
+    "policies": {
+      "rows": 2198643,
+      "inserted": 0,
+      "updated": 0,
+      "seconds": 12.27
+    }
+  },
+  "monthly_claims": [
+    {
+      "loss_month_end": "2023-01-31",
+      "claim_rows": 31,
+      "net_building_paid": "0.00",
+      "net_contents_paid": "0.00",
+      "net_icc_paid": "0.00"
+    },
+    {
+      "loss_month_end": "2023-02-28",
+      "claim_rows": 34,
+      "net_building_paid": "8272.19",
+      "net_contents_paid": "526.02",
+      "net_icc_paid": "0.00"
+    },
+    {
+      "loss_month_end": "2023-03-31",
+      "claim_rows": 30,
+      "net_building_paid": "132793.36",
+      "net_contents_paid": "100.46",
+      "net_icc_paid": "0.00"
+    },
+    {
+      "loss_month_end": "2023-04-30",
+      "claim_rows": 3585,
+      "net_building_paid": "217232029.21",
+      "net_contents_paid": "30955966.85",
+      "net_icc_paid": "14000.00"
+    },
+    {
+      "loss_month_end": "2023-05-31",
+      "claim_rows": 57,
+      "net_building_paid": "200557.27",
+      "net_contents_paid": "977.36",
+      "net_icc_paid": "0.00"
+    },
+    {
+      "loss_month_end": "2023-06-30",
+      "claim_rows": 210,
+      "net_building_paid": "7156317.49",
+      "net_contents_paid": "486437.27",
+      "net_icc_paid": "0.00"
+    },
+    {
+      "loss_month_end": "2023-07-31",
+      "claim_rows": 64,
+      "net_building_paid": "508317.17",
+      "net_contents_paid": "13007.86",
+      "net_icc_paid": "0.00"
+    },
+    {
+      "loss_month_end": "2023-08-31",
+      "claim_rows": 5293,
+      "net_building_paid": "337946783.21",
+      "net_contents_paid": "40051364.82",
+      "net_icc_paid": "578422.00"
+    },
+    {
+      "loss_month_end": "2023-09-30",
+      "claim_rows": 142,
+      "net_building_paid": "1980608.57",
+      "net_contents_paid": "119785.27",
+      "net_icc_paid": "0.00"
+    },
+    {
+      "loss_month_end": "2023-10-31",
+      "claim_rows": 52,
+      "net_building_paid": "385900.72",
+      "net_contents_paid": "58415.68",
+      "net_icc_paid": "0.00"
+    },
+    {
+      "loss_month_end": "2023-11-30",
+      "claim_rows": 406,
+      "net_building_paid": "13680639.56",
+      "net_contents_paid": "1257296.68",
+      "net_icc_paid": "0.00"
+    },
+    {
+      "loss_month_end": "2023-12-31",
+      "claim_rows": 396,
+      "net_building_paid": "8208795.64",
+      "net_contents_paid": "863298.51",
+      "net_icc_paid": "89000.00"
+    }
+  ],
+  "monthly_exposure": [
+    {
+      "month_end": "2023-01-31",
+      "active_term_rows": 1086952,
+      "policies_in_force": 1713395,
+      "building_coverage": 373738699300,
+      "contents_coverage": 72796902600
+    },
+    {
+      "month_end": "2023-02-28",
+      "active_term_rows": 1085766,
+      "policies_in_force": 1711121,
+      "building_coverage": 373738100400,
+      "contents_coverage": 72743349800
+    },
+    {
+      "month_end": "2023-03-31",
+      "active_term_rows": 1085233,
+      "policies_in_force": 1711038,
+      "building_coverage": 373697042600,
+      "contents_coverage": 72769444500
+    },
+    {
+      "month_end": "2023-04-30",
+      "active_term_rows": 1089222,
+      "policies_in_force": 1715767,
+      "building_coverage": 375220399200,
+      "contents_coverage": 73122466000
+    },
+    {
+      "month_end": "2023-05-31",
+      "active_term_rows": 1097778,
+      "policies_in_force": 1725390,
+      "building_coverage": 377498324400,
+      "contents_coverage": 73739055000
+    },
+    {
+      "month_end": "2023-06-30",
+      "active_term_rows": 1104949,
+      "policies_in_force": 1734693,
+      "building_coverage": 379911575200,
+      "contents_coverage": 74231944000
+    },
+    {
+      "month_end": "2023-07-31",
+      "active_term_rows": 1110326,
+      "policies_in_force": 1740331,
+      "building_coverage": 381673491800,
+      "contents_coverage": 74616146000
+    },
+    {
+      "month_end": "2023-08-31",
+      "active_term_rows": 1114745,
+      "policies_in_force": 1746801,
+      "building_coverage": 383547985800,
+      "contents_coverage": 74915664000
+    },
+    {
+      "month_end": "2023-09-30",
+      "active_term_rows": 1117287,
+      "policies_in_force": 1750099,
+      "building_coverage": 384708573200,
+      "contents_coverage": 75058415000
+    },
+    {
+      "month_end": "2023-10-31",
+      "active_term_rows": 1116654,
+      "policies_in_force": 1750596,
+      "building_coverage": 385158744800,
+      "contents_coverage": 74972660000
+    },
+    {
+      "month_end": "2023-11-30",
+      "active_term_rows": 1115974,
+      "policies_in_force": 1751513,
+      "building_coverage": 385763098000,
+      "contents_coverage": 74881154000
+    },
+    {
+      "month_end": "2023-12-31",
+      "active_term_rows": 1115731,
+      "policies_in_force": 1752488,
+      "building_coverage": 386432596400,
+      "contents_coverage": 74874152000
+    }
+  ]
+}
