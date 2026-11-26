@@ -1,0 +1,14 @@
+{
+  "release": "23ebe790d5401656",
+  "sql_version": "16.0.4325.4",
+  "edition": "Developer Edition (64-bit)",
+  "months": 12,
+  "claims": 10300,
+  "net_paid": "661929613.17",
+  "december": {
+    "contracts": 1115731,
+    "policies": 1752488,
+    "building": 386432596400,
+    "contents": 74874152000
+  }
+}

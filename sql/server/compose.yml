@@ -1,0 +1,15 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Developer
+      MSSQL_SA_PASSWORD: ${FLOOD_SQL_PASSWORD:?Set a strong local SQL Server password}
+      MSSQL_MEMORY_LIMIT_MB: "2048"
+    mem_limit: 3g
+    cpus: 2
+    volumes:
+      - flood_sql_data:/var/opt/mssql
+      - ../../data/sqlserver:/input:ro
+volumes:
+  flood_sql_data:
