@@ -1,6 +1,7 @@
 """Load and reconcile the Florida marts in the project's SQL Server container."""
 import calendar
 import csv
+import json
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
@@ -36,6 +37,9 @@ def expected(name):
 def export_csv():
     OUT.mkdir(parents=True, exist_ok=True)
     stage = snapshot_dir()
+    reference_release = json.loads((PROFILE / 'databricks/load.json').read_text())['snapshot']
+    if stage.name != reference_release:
+        raise ValueError('The staged release differs from the version used for the reference CSVs')
     with duckdb.connect() as db:
         for file, cols, target in (
             ("NfipClaims", "id,state,dateOfLoss,netBuildingPaymentAmount,netContentsPaymentAmount,netIccPaymentAmount", "claims"),

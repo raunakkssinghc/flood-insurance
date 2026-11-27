@@ -28,3 +28,18 @@ IF NOT EXISTS (SELECT 1 FROM nfip.claim_payout_month WHERE release=@release AND 
                AND claims=1 AND net_building=300 AND net_contents=0 AND net_icc=5)
     THROW 50007, 'February changed during January refresh', 1;
 ROLLBACK;
+
+BEGIN TRY
+    EXEC nfip.refresh_month @release, 'FL', '20240131';
+    THROW 50010, 'Refresh accepted a month outside the extract', 1;
+END TRY
+BEGIN CATCH
+    IF ERROR_NUMBER() <> 50008 THROW;
+END CATCH;
+BEGIN TRY
+    EXEC nfip.refresh_month @release, 'FL', '20230131';
+    THROW 50011, 'Refresh accepted a release with no input', 1;
+END TRY
+BEGIN CATCH
+    IF ERROR_NUMBER() <> 50009 THROW;
+END CATCH;

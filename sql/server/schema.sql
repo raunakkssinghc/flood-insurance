@@ -46,6 +46,11 @@ BEGIN
     SET NOCOUNT ON;
     SET XACT_ABORT ON;
     IF @month_end IS NULL OR @month_end <> EOMONTH(@month_end) THROW 50001, 'Expected a month-end date', 1;
+    IF @state IS NULL OR @state <> 'FL' OR YEAR(@month_end) <> 2023
+        THROW 50008, 'The loaded pilot covers Florida month-ends in 2023', 1;
+    IF NOT EXISTS (SELECT 1 FROM nfip.claim WHERE release=@release AND state_code=@state)
+        OR NOT EXISTS (SELECT 1 FROM nfip.policy_term WHERE release=@release AND state_code=@state)
+        THROW 50009, 'Load both sources for this release and state before refreshing', 1;
     BEGIN TRAN;
     IF NOT EXISTS (SELECT 1 FROM nfip.state WITH (UPDLOCK, HOLDLOCK) WHERE state_code = @state)
         INSERT nfip.state VALUES (@state);
