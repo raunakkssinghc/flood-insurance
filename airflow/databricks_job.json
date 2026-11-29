@@ -1,0 +1,21 @@
+{
+  "name": "Flood Insurance Florida Monthly",
+  "max_concurrent_runs": 1,
+  "queue": {"enabled": true},
+  "parameters": [
+    {"name": "snapshot", "default": "23ebe790d5401656"},
+    {"name": "interval_start", "default": ""},
+    {"name": "interval_end", "default": ""}
+  ],
+  "tasks": [
+    {
+      "task_key": "publish_month",
+      "notebook_task": {"notebook_path": "/Users/<workspace user>/flood-insurance-monthly", "source": "WORKSPACE"},
+      "timeout_seconds": 600,
+      "max_retries": 2,
+      "min_retry_interval_millis": 30000,
+      "retry_on_timeout": true,
+      "disable_auto_optimization": true
+    }
+  ]
+}

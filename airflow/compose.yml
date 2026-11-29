@@ -1,0 +1,13 @@
+name: flood-insurance-airflow
+services:
+  airflow:
+    build: .
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW_VAR_FLORIDA_MONTHLY_JOB_ID: "${DATABRICKS_MONTHLY_JOB_ID:-}"
+      AIRFLOW_CONN_DATABRICKS_DEFAULT: >-
+        {"conn_type":"databricks","host":"${DATABRICKS_HOST:-}","password":"${DATABRICKS_TOKEN:-}"}
+    volumes:
+      - ./dags:/opt/airflow/dags:ro

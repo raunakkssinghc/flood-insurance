@@ -1,0 +1,46 @@
+{
+  "airflow": {
+    "version": "3.1.7",
+    "dag_id": "florida_monthly",
+    "run_id": "backfill__2023-03-01T00:00:00+00:00",
+    "state": "success",
+    "interval_start": "2023-02-01",
+    "interval_end": "2023-03-01",
+    "task_attempts": {
+      "define_month": 1,
+      "run_databricks_month": 1
+    }
+  },
+  "databricks": {
+    "job_id": 1048034721804460,
+    "run_id": 98653042726015,
+    "task_run_id": 1120790887776885,
+    "result_state": "SUCCESS",
+    "table": "workspace.flood_insurance.monthly_fl23",
+    "row": {
+      "snapshot": "23ebe790d5401656",
+      "month_start": "2023-02-01",
+      "month_end": "2023-02-28",
+      "claim_rows": 34,
+      "net_building_paid": "8272.19",
+      "net_contents_paid": "526.02",
+      "net_icc_paid": "0.00",
+      "active_term_rows": 1085766,
+      "policies_in_force": 1711121,
+      "building_coverage": 373738100400,
+      "contents_coverage": 72743349800
+    },
+    "merge": {
+      "num_affected_rows": 1,
+      "num_updated_rows": 0,
+      "num_deleted_rows": 0,
+      "num_inserted_rows": 1
+    }
+  },
+  "reference": {
+    "cloud_months_compared": 1,
+    "local_months_compared": 12,
+    "february_terms_effective_on_month_end": 4885,
+    "february_terms_terminating_on_month_end": 5212
+  }
+}
