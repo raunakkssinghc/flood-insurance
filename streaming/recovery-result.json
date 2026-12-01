@@ -1,0 +1,123 @@
+{
+  "status": "passed",
+  "scope": "one local Kafka broker, four partitions, Spark local[2], local Delta table",
+  "spark_version": "3.5.8",
+  "delta_version": "3.3.2",
+  "topic": "flood-claims-e2bcb81c1e0e",
+  "initial_kafka_publish": {
+    "acknowledged_records": 56,
+    "elapsed_ms": 288
+  },
+  "failure_before_delta_commit": {
+    "exit_code": 1,
+    "elapsed_ms": 34277,
+    "batch_id": 0,
+    "checkpoint_offset_exists": true,
+    "checkpoint_commit_exists": false,
+    "delta_commit_exists": false
+  },
+  "failure_after_delta_commit": {
+    "exit_code": 1,
+    "elapsed_ms": 71009,
+    "batch_id": 0,
+    "checkpoint_offset_exists": true,
+    "checkpoint_commit_exists": false,
+    "delta_commit_exists": true
+  },
+  "checkpoint_recovery": {
+    "batch_0_committed": true,
+    "driver_elapsed_ms": 91100,
+    "batches": [
+      {
+        "batch_id": 0,
+        "input_rows": 56,
+        "trigger_execution_ms": 39788,
+        "watermark": "1970-01-01T00:00:00.000Z",
+        "dropped_by_watermark": 0,
+        "dropped_as_duplicates": 5
+      },
+      {
+        "batch_id": 1,
+        "input_rows": 0,
+        "trigger_execution_ms": 5265,
+        "watermark": "2023-09-01T03:00:00.000Z",
+        "dropped_by_watermark": 0,
+        "dropped_as_duplicates": 0
+      }
+    ],
+    "audit": {
+      "expected_ids": 51,
+      "actual_ids": 51,
+      "output_rows": 51,
+      "missing_ids": 0,
+      "duplicate_ids": 0,
+      "unexpected_ids": 0
+    }
+  },
+  "event_time_watermark": {
+    "delay": "2 hours",
+    "observed_before_probes": "2023-09-01T03:00:00+00:00",
+    "accepted_out_of_order_event_time": "2023-09-01T04:00:00+00:00",
+    "dropped_late_event_time": "2023-09-01T01:30:00+00:00"
+  },
+  "scale_catch_up": {
+    "distinct_bulk_ids": 1000000,
+    "kafka_publish": {
+      "acknowledged_records": 1050003,
+      "elapsed_ms": 244628
+    },
+    "driver_elapsed_ms": 165194,
+    "input_trigger_execution_ms": 124934,
+    "input_records_per_second_during_triggers": 8404.5,
+    "batches": [
+      {
+        "batch_id": 2,
+        "input_rows": 249999,
+        "trigger_execution_ms": 58504,
+        "watermark": "2023-09-01T03:00:00.000Z",
+        "dropped_by_watermark": 1,
+        "dropped_as_duplicates": 1
+      },
+      {
+        "batch_id": 3,
+        "input_rows": 249997,
+        "trigger_execution_ms": 18360,
+        "watermark": "2023-09-01T04:29:00.000Z",
+        "dropped_by_watermark": 0,
+        "dropped_as_duplicates": 0
+      },
+      {
+        "batch_id": 4,
+        "input_rows": 249998,
+        "trigger_execution_ms": 18557,
+        "watermark": "2023-09-01T04:29:00.000Z",
+        "dropped_by_watermark": 0,
+        "dropped_as_duplicates": 0
+      },
+      {
+        "batch_id": 5,
+        "input_rows": 249998,
+        "trigger_execution_ms": 16089,
+        "watermark": "2023-09-01T04:29:00.000Z",
+        "dropped_by_watermark": 0,
+        "dropped_as_duplicates": 69
+      },
+      {
+        "batch_id": 6,
+        "input_rows": 50011,
+        "trigger_execution_ms": 13424,
+        "watermark": "2023-09-01T04:40:00.000Z",
+        "dropped_by_watermark": 0,
+        "dropped_as_duplicates": 49931
+      }
+    ],
+    "audit": {
+      "expected_ids": 1000052,
+      "actual_ids": 1000052,
+      "output_rows": 1000052,
+      "missing_ids": 0,
+      "duplicate_ids": 0,
+      "unexpected_ids": 0
+    }
+  }
+}
