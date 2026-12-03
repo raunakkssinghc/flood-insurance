@@ -1,0 +1,115 @@
+{
+  "input": {
+    "snapshot": "23ebe790d5401656",
+    "policy_rows": 2198643,
+    "parquet_bytes": 66024838
+  },
+  "runtime": {
+    "spark": "3.5.1",
+    "java": "11.0.25",
+    "python": "3.11.11",
+    "os": "Windows 10",
+    "master": "local[2]",
+    "driver_max_heap_bytes": 2147483648,
+    "shuffle_partitions": 8,
+    "adaptive_execution": true
+  },
+  "verification": {
+    "month_ends": 12,
+    "measures": [
+      "active_term_rows",
+      "policies_in_force",
+      "building_coverage",
+      "contents_coverage"
+    ],
+    "matched_policy_month_pairs": 13240617,
+    "maximum_boundary_groups": 78,
+    "maximum_generated_boundary_events": 156,
+    "reference": "monthly_exposure.csv"
+  },
+  "warmup_seconds": {
+    "baseline": 6.635418,
+    "boundary_deltas": 4.140459,
+    "grouped_join": 2.257112
+  },
+  "measured_runs": [
+    {
+      "plan": "baseline",
+      "seconds": 1.999452
+    },
+    {
+      "plan": "boundary_deltas",
+      "seconds": 2.103871
+    },
+    {
+      "plan": "grouped_join",
+      "seconds": 1.571377
+    },
+    {
+      "plan": "baseline",
+      "seconds": 1.618991
+    },
+    {
+      "plan": "grouped_join",
+      "seconds": 1.322886
+    },
+    {
+      "plan": "boundary_deltas",
+      "seconds": 1.528055
+    },
+    {
+      "plan": "grouped_join",
+      "seconds": 2.038417
+    },
+    {
+      "plan": "baseline",
+      "seconds": 2.010505
+    },
+    {
+      "plan": "boundary_deltas",
+      "seconds": 1.502472
+    },
+    {
+      "plan": "grouped_join",
+      "seconds": 1.361862
+    },
+    {
+      "plan": "boundary_deltas",
+      "seconds": 1.622215
+    },
+    {
+      "plan": "baseline",
+      "seconds": 1.614511
+    },
+    {
+      "plan": "boundary_deltas",
+      "seconds": 1.599175
+    },
+    {
+      "plan": "grouped_join",
+      "seconds": 1.23764
+    },
+    {
+      "plan": "baseline",
+      "seconds": 1.577668
+    },
+    {
+      "plan": "boundary_deltas",
+      "seconds": 1.635128
+    },
+    {
+      "plan": "baseline",
+      "seconds": 1.598733
+    },
+    {
+      "plan": "grouped_join",
+      "seconds": 1.557127
+    }
+  ],
+  "median_seconds": {
+    "baseline": 1.616751,
+    "boundary_deltas": 1.610695,
+    "grouped_join": 1.459494
+  },
+  "median_baseline_over_boundary_deltas": 1.004
+}

@@ -1,24 +1,24 @@
 # Flood Insurance Data Platform
 
-How much did NFIP pay for Florida losses in 2023, and how much coverage was in force at each month-end? The first extract uses FEMA's v3 claims and policy snapshots. Claims follow the date of loss. Policies follow their effective and termination dates.
+A Florida condominium contract can cover multiple units. In December 2023 the NFIP extract contains 1,115,731 active Florida contract rows covering 1,752,488 insured units. The exposure mart keeps both counts and sums coverage once per contract. The claims mart groups net building, contents and increased-cost-of-compliance payments by the month of loss.
 
-## Reproduce the Florida profile
+## Batch and reporting
 
-From the repository root, with Python 3.11+ and uv:
+The [Florida profile](docs/profile/florida-2023/README.md) uses OpenFEMA v3 Parquet files and includes policy terms that started before 2023. To reproduce it from the repository root:
 
 ```sh
 uv run --locked python scripts/download.py
 uv run --locked python scripts/profile.py
+uv run --locked python scripts/stage_florida.py
 ```
 
-The downloader caches about 2.63 GB under `data/raw/`. It reuses complete files with matching size and ETag. The profile reads both Parquet files locally with DuckDB and writes four small CSVs under [docs/profile/florida-2023](docs/profile/florida-2023). Source releases can change. The [profile notes](docs/profile/florida-2023/README.md) identify the files used for the checked-in results.
+The download requires about 2.63 GB. The profile records the source ETags and produces independent monthly references in DuckDB.
 
-## Databricks replay check
+- [Databricks batch](databricks/README.md): load 10,300 claims and 2,198,643 policy terms into Bronze and Silver Delta tables. Replaying the same release inserted and updated zero Silver rows. IDs have been checked within this release.
+- [SQL Server marts](sql/server/README.md): load the same staged fields into columnstore tables and refresh a state-month with T-SQL. All 12 months reconciled to the profile, including $661,929,613.17 in net payments for 2023 losses.
+- [Airflow backfill](airflow/README.md): submit one calendar month to a Databricks job over Silver. Airflow previewed all 12 intervals. The February cloud run verified the persisted Delta row against the reference.
+- [Spark benchmark](bench/README.md): compare three exposure queries on the same Florida Parquet. Grouping terms with identical effective and termination dates before the calendar join reduced median local runtime from 1.617 s to 1.459 s in six trials per plan.
 
-Generate the input with `uv run python -c "import duckdb, pathlib; duckdb.sql(pathlib.Path('sql/profile/replay_sample.sql').read_text())"`. Upload `data/replay_claims.parquet` to the managed volume `workspace.flood_insurance.raw`, import [replay_claims.py](databricks/replay_claims.py) as a Python notebook, and run it with serverless compute.
+## Simulated claim stream
 
-The notebook recreates its dedicated `workspace.flood_insurance.claim_replay_check` table. It merges 200 Florida claim records, compares all four columns with the source, replays the same input and checks Delta's operation metrics. The sample is ordered by record ID so a rerun on the same snapshot selects the same rows.
-
-## Florida batch on Databricks
-
-The [batch notebook](databricks/florida_batch.py) loads the full Florida inputs into Bronze and Silver Delta tables. See the [batch instructions](databricks/README.md) for staging, replay and comparison with the local monthly totals.
+The [streaming experiment](streaming/README.md) uses a separate Kafka topic, Spark Structured Streaming and a local Delta table. The producer sent 1,050,059 records, including repeated IDs and a deliberately late event. Spark used a two-hour watermark. Two injected exceptions interrupted the first microbatch on either side of its Delta commit. The recovery and scale checks found zero missing, duplicate or unexpected IDs. The [run output](streaming/recovery-result.json) records the failures, watermark and exact ID counts.
