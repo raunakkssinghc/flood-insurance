@@ -1,0 +1,14 @@
+{
+  "release": "23ebe790d5401656",
+  "claim_day_groups": 2412,
+  "term_window_groups": 35564,
+  "source_claims": 21694,
+  "source_terms": 7366755,
+  "state_groups": 57,
+  "state_month_rows_per_mart": 684,
+  "months_verified": 12,
+  "florida_reference_verified": true,
+  "february_replay_verified": true,
+  "year_and_release_guards_verified": true,
+  "whole_import_replay_verified": true
+}

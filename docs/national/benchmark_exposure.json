@@ -1,0 +1,75 @@
+{
+  "input": {
+    "file": "NfipPolicies.parquet",
+    "policy_rows": 74778941,
+    "parquet_bytes": 2520476830
+  },
+  "runtime": {
+    "spark": "3.5.1",
+    "java": "11.0.25",
+    "python": "3.11.11",
+    "os": "Windows 10",
+    "master": "local[4]",
+    "driver_max_heap_bytes": 4294967296,
+    "shuffle_partitions": 32,
+    "adaptive_execution": true
+  },
+  "verification": {
+    "state_month_keys": 676,
+    "geography_labels": 57,
+    "unknown_state_month_keys": 12,
+    "measures": [
+      "active_term_rows",
+      "policies_in_force",
+      "building_coverage",
+      "contents_coverage"
+    ],
+    "null_measure_values": 0,
+    "matched_policy_month_pairs": 45487083,
+    "maximum_group_month_pairs_per_geography": 364,
+    "reference": "benchmark_reference.csv"
+  },
+  "warmup_seconds": {
+    "baseline": 13.661693,
+    "grouped_intervals": 7.040567
+  },
+  "measured_runs": [
+    {
+      "plan": "baseline",
+      "seconds": 7.969513
+    },
+    {
+      "plan": "grouped_intervals",
+      "seconds": 4.759071
+    },
+    {
+      "plan": "grouped_intervals",
+      "seconds": 5.479315
+    },
+    {
+      "plan": "baseline",
+      "seconds": 9.07552
+    },
+    {
+      "plan": "baseline",
+      "seconds": 8.169512
+    },
+    {
+      "plan": "grouped_intervals",
+      "seconds": 3.927684
+    },
+    {
+      "plan": "grouped_intervals",
+      "seconds": 3.6259
+    },
+    {
+      "plan": "baseline",
+      "seconds": 7.416651
+    }
+  ],
+  "median_seconds": {
+    "baseline": 8.069513,
+    "grouped_intervals": 4.343377
+  },
+  "median_baseline_over_grouped_intervals": 1.858
+}
