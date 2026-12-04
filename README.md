@@ -1,8 +1,14 @@
 # Flood Insurance Data Platform
 
-A Florida condominium contract can cover multiple units. In December 2023 the NFIP extract contains 1,115,731 active Florida contract rows covering 1,752,488 insured units. The exposure mart keeps both counts and sums coverage once per contract. The claims mart groups net building, contents and increased-cost-of-compliance payments by the month of loss.
+The national batch loads all **2,731,064 claim records** and **74,778,941 policy terms** in the OpenFEMA v3 release into Databricks Delta tables. The 2023 backfill produced [684 verified state-month rows](docs/national/state_month_2023.csv) across 57 geography codes. Source IDs are checked within each release. The 2023 marts group net payments by state and loss month and measure insured units and coverage at month-end.
 
-## Batch and reporting
+- [Nationwide load and Airflow backfill](docs/national/README.md): stage the source files, load Bronze and Silver, and publish the state-month table.
+- [Nationwide SQL Server marts](docs/national/sqlserver.md): refresh one month at a time with T-SQL and reconcile both marts against the source Parquet.
+- [Nationwide Spark benchmark](bench/national/README.md): grouping terms by state and active month range lowered the median from **8.07 s to 4.34 s** across four warmed trials per plan on the same local compute. Every trial reproduced the independent monthly totals.
+
+## Florida pilot
+
+A Florida condominium contract can cover multiple units. In December 2023 the NFIP extract contains 1,115,731 active Florida contract rows covering 1,752,488 insured units. The exposure mart keeps both counts and sums coverage once per contract. The claims mart groups net building, contents and increased-cost-of-compliance payments by the month of loss.
 
 The [Florida profile](docs/profile/florida-2023/README.md) uses OpenFEMA v3 Parquet files and includes policy terms that started before 2023. To reproduce it from the repository root:
 

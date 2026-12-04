@@ -1,0 +1,21 @@
+{
+  "name": "Flood Insurance National Monthly Reporting",
+  "max_concurrent_runs": 1,
+  "queue": {"enabled": true},
+  "parameters": [
+    {"name": "snapshot", "default": "23ebe790d5401656"},
+    {"name": "report_year", "default": "2023"}
+  ],
+  "tasks": [
+    {
+      "task_key": "publish_national_gold",
+      "notebook_task": {
+        "notebook_path": "/Users/<workspace user>/flood-insurance-national-reporting",
+        "source": "WORKSPACE"
+      },
+      "timeout_seconds": 600,
+      "max_retries": 0,
+      "disable_auto_optimization": true
+    }
+  ]
+}

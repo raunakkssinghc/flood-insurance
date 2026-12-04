@@ -1,0 +1,14 @@
+name: flood-insurance-national-airflow
+services:
+  airflow:
+    build: .
+    image: flood-insurance-airflow-airflow:latest
+    command: standalone
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW_VAR_NATIONAL_REPORTING_JOB_ID: "${DATABRICKS_NATIONAL_JOB_ID:-}"
+      AIRFLOW_CONN_DATABRICKS_DEFAULT: >-
+        {"conn_type":"databricks","host":"${DATABRICKS_HOST:-}","password":"${DATABRICKS_TOKEN:-}"}
+    volumes:
+      - ./dags/national_reporting.py:/opt/airflow/dags/national_reporting.py:ro
