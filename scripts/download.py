@@ -1,6 +1,7 @@
 """Cache official NFIP v3 Parquet snapshots under data/raw/."""
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+import hashlib
 import os
 import time
 
@@ -9,6 +10,14 @@ import requests
 BASE = "https://www.fema.gov/about/reports-and-data/openfema/v3/"
 RAW = Path("data/raw")
 CHUNK = 8 * 1024 * 1024
+
+
+SOURCES = ('NfipClaims', 'NfipPolicies')
+
+
+def release_key():
+    tags = [(RAW / f'{name}.etag').read_text().strip() for name in SOURCES]
+    return hashlib.sha256('\n'.join(tags).encode()).hexdigest()[:16]
 
 
 def download(name):
@@ -55,5 +64,5 @@ def download(name):
 
 if __name__ == "__main__":
     RAW.mkdir(parents=True, exist_ok=True)
-    for dataset in ("NfipClaims", "NfipPolicies"):
+    for dataset in SOURCES:
         download(dataset)

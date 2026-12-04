@@ -1,0 +1,28 @@
+{
+  "dataset": "claims",
+  "snapshot": "23ebe790d5401656",
+  "verified_rows": 2731064,
+  "batches": [
+    {
+      "batch": 0,
+      "rows": 803010,
+      "merge": {
+        "num_affected_rows": 803010,
+        "num_updated_rows": 0,
+        "num_deleted_rows": 0,
+        "num_inserted_rows": 803010
+      }
+    },
+    {
+      "batch": 1,
+      "rows": 1928054,
+      "merge": {
+        "num_affected_rows": 1928054,
+        "num_updated_rows": 0,
+        "num_deleted_rows": 0,
+        "num_inserted_rows": 1928054
+      }
+    }
+  ],
+  "run_id": 1049475769105750
+}

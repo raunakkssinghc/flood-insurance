@@ -1,0 +1,88 @@
+{
+  "dataset": "policies",
+  "snapshot": "23ebe790d5401656",
+  "verified_rows": 74778941,
+  "batches": [
+    {
+      "batch": 22,
+      "rows": 6747423,
+      "merge": {
+        "num_affected_rows": 6747423,
+        "num_updated_rows": 0,
+        "num_deleted_rows": 0,
+        "num_inserted_rows": 6747423
+      }
+    },
+    {
+      "batch": 23,
+      "rows": 10000000,
+      "merge": {
+        "num_affected_rows": 10000000,
+        "num_updated_rows": 0,
+        "num_deleted_rows": 0,
+        "num_inserted_rows": 10000000
+      }
+    },
+    {
+      "batch": 24,
+      "rows": 10000000,
+      "merge": {
+        "num_affected_rows": 10000000,
+        "num_updated_rows": 0,
+        "num_deleted_rows": 0,
+        "num_inserted_rows": 10000000
+      }
+    },
+    {
+      "batch": 25,
+      "rows": 10000000,
+      "merge": {
+        "num_affected_rows": 10000000,
+        "num_updated_rows": 0,
+        "num_deleted_rows": 0,
+        "num_inserted_rows": 10000000
+      }
+    },
+    {
+      "batch": 26,
+      "rows": 10000000,
+      "merge": {
+        "num_affected_rows": 10000000,
+        "num_updated_rows": 0,
+        "num_deleted_rows": 0,
+        "num_inserted_rows": 10000000
+      }
+    },
+    {
+      "batch": 27,
+      "rows": 10000000,
+      "merge": {
+        "num_affected_rows": 10000000,
+        "num_updated_rows": 0,
+        "num_deleted_rows": 0,
+        "num_inserted_rows": 10000000
+      }
+    },
+    {
+      "batch": 28,
+      "rows": 10000000,
+      "merge": {
+        "num_affected_rows": 10000000,
+        "num_updated_rows": 0,
+        "num_deleted_rows": 0,
+        "num_inserted_rows": 10000000
+      }
+    },
+    {
+      "batch": 29,
+      "rows": 8031518,
+      "merge": {
+        "num_affected_rows": 8031518,
+        "num_updated_rows": 0,
+        "num_deleted_rows": 0,
+        "num_inserted_rows": 8031518
+      }
+    }
+  ],
+  "run_id": 1073751897475805
+}
