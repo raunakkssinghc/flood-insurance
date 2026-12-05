@@ -1,0 +1,222 @@
+{
+  "period": [
+    "2021-01",
+    "2023-12"
+  ],
+  "policy_rows": 74778941,
+  "warehouse": {
+    "cluster_size": "2X-Small",
+    "min_num_clusters": 1,
+    "max_num_clusters": 1,
+    "enable_serverless_compute": true,
+    "warehouse_type": "PRO",
+    "auto_stop_mins": 10,
+    "channel": {
+      "name": "CHANNEL_NAME_CURRENT"
+    }
+  },
+  "round_zero": "warmup",
+  "median": {
+    "baseline": {
+      "execution_ms": 673,
+      "total_ms": 938,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0
+    },
+    "grouped": {
+      "execution_ms": 700,
+      "total_ms": 993,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0
+    }
+  },
+  "runs": [
+    {
+      "plan": "grouped",
+      "round": 0,
+      "client_seconds": 2.586638299981132,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 1696,
+      "total_ms": 2166,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46849794,
+      "read_io_cache_percent": 0.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    },
+    {
+      "plan": "baseline",
+      "round": 0,
+      "client_seconds": 1.9316340999794193,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 773,
+      "total_ms": 1055,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46863248,
+      "read_io_cache_percent": 100.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    },
+    {
+      "plan": "baseline",
+      "round": 1,
+      "client_seconds": 1.9866860999609344,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 815,
+      "total_ms": 1081,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46863248,
+      "read_io_cache_percent": 100.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    },
+    {
+      "plan": "grouped",
+      "round": 1,
+      "client_seconds": 1.9058353999862447,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 665,
+      "total_ms": 955,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46863248,
+      "read_io_cache_percent": 100.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    },
+    {
+      "plan": "grouped",
+      "round": 2,
+      "client_seconds": 1.9409716000081971,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 720,
+      "total_ms": 1005,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46863248,
+      "read_io_cache_percent": 100.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    },
+    {
+      "plan": "baseline",
+      "round": 2,
+      "client_seconds": 1.9083024999708869,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 673,
+      "total_ms": 938,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46863248,
+      "read_io_cache_percent": 100.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    },
+    {
+      "plan": "baseline",
+      "round": 3,
+      "client_seconds": 2.0630378000205383,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 694,
+      "total_ms": 949,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46863248,
+      "read_io_cache_percent": 100.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    },
+    {
+      "plan": "grouped",
+      "round": 3,
+      "client_seconds": 1.9626760000246577,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 688,
+      "total_ms": 1069,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46863248,
+      "read_io_cache_percent": 100.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    },
+    {
+      "plan": "grouped",
+      "round": 4,
+      "client_seconds": 2.0043239000369795,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 700,
+      "total_ms": 980,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46863248,
+      "read_io_cache_percent": 100.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    },
+    {
+      "plan": "baseline",
+      "round": 4,
+      "client_seconds": 1.9021490000304766,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 665,
+      "total_ms": 917,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46863248,
+      "read_io_cache_percent": 100.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    },
+    {
+      "plan": "baseline",
+      "round": 5,
+      "client_seconds": 1.868153999967035,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 653,
+      "total_ms": 918,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46863248,
+      "read_io_cache_percent": 100.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    },
+    {
+      "plan": "grouped",
+      "round": 5,
+      "client_seconds": 1.915863900037948,
+      "rows": 2021,
+      "mismatches": 0,
+      "execution_ms": 707,
+      "total_ms": 993,
+      "shuffle_network_bytes": 0,
+      "spilled_local_bytes": 0,
+      "read_bytes": 46863248,
+      "read_io_cache_percent": 100.0,
+      "from_result_cache": false,
+      "shuffle_read_bytes": 0
+    }
+  ],
+  "delta_version": 8,
+  "databricks_sql_version": "2026.47",
+  "reference_state_months": 2021,
+  "metrics_sources": [
+    "Databricks Query History API",
+    "system.query.history"
+  ]
+}

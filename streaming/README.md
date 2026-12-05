@@ -20,3 +20,33 @@ docker compose -p flood-insurance-streaming -f streaming/compose.yml stop kafka
 ```
 
 The [recorded run](recovery-result.json) acknowledged 1,050,059 input records. Delta contained 1,000,052 expected IDs exactly once after the replay and bulk catch-up.
+
+## Sustained recovery test
+
+The producer sent 3,000,601 records over 31 minutes to four partitions on one local Kafka broker. The Spark query used ten driver processes and the same checkpoint. The first failure hit batch 3 and the last hit while batch 35 was the latest committed batch. All twelve failures occurred while the producer was active.
+
+| Fault | Injections |
+|---|---:|
+| Exception before the Delta write | 3 |
+| Exception after the Delta commit, before Spark checkpoint completion | 3 |
+| Driver container killed with SIGKILL during a nonempty microbatch | 3 |
+| Broker stopped and restarted | 3 |
+
+Spark dropped 599 repeated IDs and one late event. With a two-hour watermark at 04:29 UTC, the 05:00 probe reached Delta and the 02:00 probe was dropped. The final full join against the expected IDs found 3,000,001 accepted IDs, each present once, and zero unexpected IDs.
+
+| Across 12 faults | p50 | p95 |
+|---|---:|---:|
+| Fault to first checkpoint with new input | 92.8 s | 145.0 s |
+| Restart to checkpoint covering the acknowledged backlog at restart | 117.1 s | 175.8 s |
+| Fault to that same backlog checkpoint | 119.1 s | 177.8 s |
+
+The producer averaged 1,613 input records/s. From producer start through the final input trigger, the pipeline averaged 1,591 input records/s, including downtime. Recovery times use the controller clock. For an exception, timing starts when the controller sees the fault marker. The controller polls every 1.5 seconds. End-to-end throughput uses the producer and Spark timestamps from Docker. The percentiles describe these twelve observations. The [per-fault results](sustained-result.json) include backlog sizes and timings.
+
+To repeat the run from the repository root using Docker Desktop in Linux-container mode:
+
+```powershell
+docker compose -p flood-insurance-streaming -f streaming/compose.yml build spark
+python streaming/sustained.py
+```
+
+The controller creates a dedicated network, broker and topic for each run. It targets 3 million unique bulk IDs over 31 minutes and can continue at the same rate through the final broker restart. The recorded run finished within the initial producer window. Raw logs, Spark progress, producer acknowledgements, checkpoint, Delta table, configuration and the ID audit are under `streaming/.work/<topic>/`. To recompute the summary, run `python streaming/sustained_report.py streaming/.work/<topic>`.

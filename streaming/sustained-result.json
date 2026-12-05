@@ -1,0 +1,228 @@
+{
+  "topic": "nfip-load-c3e867b6b6",
+  "status": "passed",
+  "producer_seconds": 1859.938,
+  "acknowledged_records": 3000601,
+  "accepted_ids": 3000001,
+  "final_checkpoint_offset": 3000601,
+  "producer_records_per_second": 1613.28,
+  "end_to_end_seconds": 1885.95,
+  "end_to_end_input_records_per_second": 1591.03,
+  "end_to_end_accepted_ids_per_second": 1590.71,
+  "microbatches_with_progress": 39,
+  "driver_lifetimes": 10,
+  "checkpoint_query_id": "f1cfa359-d83b-4dfd-86c7-f4cc8ba911b6",
+  "watermark_ms_before_probes": 1693542540000,
+  "watermark_drops": 1,
+  "duplicate_drops": 599,
+  "audit": {
+    "expected_ids": 3000001,
+    "actual_ids": 3000001,
+    "rows": 3000001,
+    "missing": 0,
+    "duplicates": 0,
+    "unexpected": 0,
+    "discrepancies": []
+  },
+  "percentiles": "linear interpolation across observed faults; seconds",
+  "recovery": "fault time to first newly committed input offsets beyond offsets at restart",
+  "backlog": "acknowledged producer records at restart; catch-up ends at the first checkpoint covering them",
+  "polling_interval_seconds": 1.5,
+  "failures": [
+    {
+      "number": 1,
+      "kind": "before",
+      "batch": 3,
+      "backlog_at_restore": 35009,
+      "first_progress_seconds": 88.288,
+      "catch_up_from_restore_seconds": 109.799,
+      "catch_up_from_fault_seconds": 112.964
+    },
+    {
+      "number": 2,
+      "kind": "after",
+      "batch": 5,
+      "backlog_at_restore": 65013,
+      "first_progress_seconds": 72.478,
+      "catch_up_from_restore_seconds": 92.267,
+      "catch_up_from_fault_seconds": 95.322
+    },
+    {
+      "number": 3,
+      "kind": "driver",
+      "batch": 11,
+      "backlog_at_restore": 55011,
+      "first_progress_seconds": 100.172,
+      "catch_up_from_restore_seconds": 126.454,
+      "catch_up_from_fault_seconds": 127.818
+    },
+    {
+      "number": 4,
+      "kind": "broker",
+      "batch": 12,
+      "backlog_at_restore": 51571,
+      "first_progress_seconds": 58.254,
+      "catch_up_from_restore_seconds": 57.273,
+      "catch_up_from_fault_seconds": 78.471
+    },
+    {
+      "number": 5,
+      "kind": "before",
+      "batch": 19,
+      "backlog_at_restore": 30006,
+      "first_progress_seconds": 97.24,
+      "catch_up_from_restore_seconds": 131.184,
+      "catch_up_from_fault_seconds": 132.84
+    },
+    {
+      "number": 6,
+      "kind": "after",
+      "batch": 22,
+      "backlog_at_restore": 50010,
+      "first_progress_seconds": 87.631,
+      "catch_up_from_restore_seconds": 111.043,
+      "catch_up_from_fault_seconds": 113.794
+    },
+    {
+      "number": 7,
+      "kind": "driver",
+      "batch": 25,
+      "backlog_at_restore": 40008,
+      "first_progress_seconds": 111.349,
+      "catch_up_from_restore_seconds": 147.296,
+      "catch_up_from_fault_seconds": 148.418
+    },
+    {
+      "number": 8,
+      "kind": "broker",
+      "batch": 26,
+      "backlog_at_restore": 65013,
+      "first_progress_seconds": 77.036,
+      "catch_up_from_restore_seconds": 85.072,
+      "catch_up_from_fault_seconds": 106.564
+    },
+    {
+      "number": 9,
+      "kind": "before",
+      "batch": 30,
+      "backlog_at_restore": 128775,
+      "first_progress_seconds": 186.139,
+      "catch_up_from_restore_seconds": 210.651,
+      "catch_up_from_fault_seconds": 213.79
+    },
+    {
+      "number": 10,
+      "kind": "after",
+      "batch": 32,
+      "backlog_at_restore": 165086,
+      "first_progress_seconds": 101.901,
+      "catch_up_from_restore_seconds": 131.51,
+      "catch_up_from_fault_seconds": 134.609
+    },
+    {
+      "number": 11,
+      "kind": "driver",
+      "batch": 34,
+      "backlog_at_restore": 65013,
+      "first_progress_seconds": 101.301,
+      "catch_up_from_restore_seconds": 123.127,
+      "catch_up_from_fault_seconds": 124.362
+    },
+    {
+      "number": 12,
+      "kind": "broker",
+      "batch": 35,
+      "backlog_at_restore": 5001,
+      "first_progress_seconds": 53.013,
+      "catch_up_from_restore_seconds": 32.337,
+      "catch_up_from_fault_seconds": 53.014
+    }
+  ],
+  "latencies": {
+    "all": {
+      "first_progress_seconds": {
+        "n": 12,
+        "p50": 92.764,
+        "p95": 145.005
+      },
+      "catch_up_from_restore_seconds": {
+        "n": 12,
+        "p50": 117.085,
+        "p95": 175.806
+      },
+      "catch_up_from_fault_seconds": {
+        "n": 12,
+        "p50": 119.078,
+        "p95": 177.835
+      }
+    },
+    "before": {
+      "first_progress_seconds": {
+        "n": 3,
+        "p50": 97.24,
+        "p95": 177.249
+      },
+      "catch_up_from_restore_seconds": {
+        "n": 3,
+        "p50": 131.184,
+        "p95": 202.704
+      },
+      "catch_up_from_fault_seconds": {
+        "n": 3,
+        "p50": 132.84,
+        "p95": 205.695
+      }
+    },
+    "after": {
+      "first_progress_seconds": {
+        "n": 3,
+        "p50": 87.631,
+        "p95": 100.474
+      },
+      "catch_up_from_restore_seconds": {
+        "n": 3,
+        "p50": 111.043,
+        "p95": 129.463
+      },
+      "catch_up_from_fault_seconds": {
+        "n": 3,
+        "p50": 113.794,
+        "p95": 132.528
+      }
+    },
+    "driver": {
+      "first_progress_seconds": {
+        "n": 3,
+        "p50": 101.301,
+        "p95": 110.344
+      },
+      "catch_up_from_restore_seconds": {
+        "n": 3,
+        "p50": 126.454,
+        "p95": 145.212
+      },
+      "catch_up_from_fault_seconds": {
+        "n": 3,
+        "p50": 127.818,
+        "p95": 146.358
+      }
+    },
+    "broker": {
+      "first_progress_seconds": {
+        "n": 3,
+        "p50": 58.254,
+        "p95": 75.158
+      },
+      "catch_up_from_restore_seconds": {
+        "n": 3,
+        "p50": 57.273,
+        "p95": 82.292
+      },
+      "catch_up_from_fault_seconds": {
+        "n": 3,
+        "p50": 78.471,
+        "p95": 103.755
+      }
+    }
+  }
+}

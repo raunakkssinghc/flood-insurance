@@ -6,6 +6,13 @@ The national batch loads all **2,731,064 claim records** and **74,778,941 policy
 - [Nationwide SQL Server marts](docs/national/sqlserver.md): refresh one month at a time with T-SQL and reconcile both marts against the source Parquet.
 - [Nationwide Spark benchmark](bench/national/README.md): grouping terms by state and active month range lowered the median from **8.07 s to 4.34 s** across four warmed trials per plan on the same local compute. Every trial reproduced the independent monthly totals.
 
+## Additional test results
+
+- [Databricks exposure benchmark](bench/national/warehouse.md) compares 36 month-ends across five measured runs per plan. Median execution was 673 ms for the baseline and 700 ms for the grouped query.
+- [Sustained Kafka recovery test](streaming/README.md#sustained-recovery-test) reconciles 3,000,001 accepted IDs after twelve failures during a 31-minute load.
+
+[Build issues and recovery tests](docs/quality/build-issues.md)
+
 ## Florida pilot
 
 A Florida condominium contract can cover multiple units. In December 2023 the NFIP extract contains 1,115,731 active Florida contract rows covering 1,752,488 insured units. The exposure mart keeps both counts and sums coverage once per contract. The claims mart groups net building, contents and increased-cost-of-compliance payments by the month of loss.

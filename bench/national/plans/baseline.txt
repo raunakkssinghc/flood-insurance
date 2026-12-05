@@ -1,0 +1,138 @@
+== Physical Plan ==
+AdaptiveSparkPlan (25)
++- == Initial Plan ==
+   PhotonResultStage (24)
+   +- PhotonColumnarToRow (23)
+      +- PhotonSort (22)
+         +- PhotonShuffleExchangeSource (21)
+            +- PhotonShuffleMapStage (20)
+               +- PhotonShuffleExchangeSink (19)
+                  +- PhotonProject (18)
+                     +- PhotonGroupingAgg (17)
+                        +- PhotonShuffleExchangeSource (16)
+                           +- PhotonShuffleMapStage (15)
+                              +- PhotonShuffleExchangeSink (14)
+                                 +- PhotonGroupingAgg (13)
+                                    +- PhotonProject (12)
+                                       +- PhotonBroadcastNestedLoopJoin Inner BuildRight (11)
+                                          :- PhotonGroupingAgg (3)
+                                          :  +- PhotonProject (2)
+                                          :     +- PhotonScan parquet workspace.flood_insurance.silver_us_policies (1)
+                                          +- PhotonShuffleExchangeSource (10)
+                                             +- PhotonShuffleMapStage (9)
+                                                +- PhotonShuffleExchangeSink (8)
+                                                   +- PhotonProject (7)
+                                                      +- PhotonGenerate (6)
+                                                         +- PhotonRowToColumnar (5)
+                                                            +- Scan OneRowRelation (4)
+
+
+(1) PhotonScan parquet workspace.flood_insurance.silver_us_policies
+Output [8]: [propertyState#13897, policyEffectiveDate#13898, policyTerminationDate#13899, policyCount#13900, totalBuildingInsuranceCoverage#13901, totalContentsInsuranceCoverage#13902, snapshot#13903, batch#13904L]
+DictionaryFilters: [(policyEffectiveDate#13898 <= 2023-12-31), (policyTerminationDate#13899 > 2021-01-31)]
+Location: PreparedDeltaFileIndex [warehouse storage path omitted]
+PartitionFilters: [isnotnull(snapshot#13903), (snapshot#13903 = 23ebe790d5401656)]
+ReadSchema: struct<propertyState:string,policyEffectiveDate:date,policyTerminationDate:date,policyCount:smallint,totalBuildingInsuranceCoverage:int,totalContentsInsuranceCoverage:int>
+RequiredDataFilters: [isnotnull(policyEffectiveDate#13898), isnotnull(policyTerminationDate#13899), (policyEffectiveDate#13898 <= 2023-12-31), (policyTerminationDate#13899 > 2021-01-31)]
+
+(2) PhotonProject
+Input [8]: [propertyState#13897, policyEffectiveDate#13898, policyTerminationDate#13899, policyCount#13900, totalBuildingInsuranceCoverage#13901, totalContentsInsuranceCoverage#13902, snapshot#13903, batch#13904L]
+Arguments: [coalesce(if ((trim(propertyState#13897, None) = )) null else trim(propertyState#13897, None), UNKNOWN) AS state_code#13874, policyEffectiveDate#13898 AS effective_date#13875, policyTerminationDate#13899 AS termination_date#13876, policyCount#13900 AS policy_units#13877, totalBuildingInsuranceCoverage#13901 AS building#13878, totalContentsInsuranceCoverage#13902 AS contents#13879]
+
+(3) PhotonGroupingAgg
+Input [6]: [state_code#13874, effective_date#13875, termination_date#13876, policy_units#13877, building#13878, contents#13879]
+Arguments: [state_code#13874, effective_date#13875, termination_date#13876], [partial_count(1) AS count#13928L, partial_sum(policy_units#13877) AS sum#13930L, partial_sum(building#13878) AS sum#13932L, partial_sum(contents#13879) AS sum#13934L], [count#13928L, sum#13930L, sum#13932L, sum#13934L], [state_code#13874, effective_date#13875, termination_date#13876, count#13928L, sum#13930L, sum#13932L, sum#13934L], false
+
+(4) Scan OneRowRelation
+Output: []
+
+(5) PhotonRowToColumnar
+Input: []
+
+(6) PhotonGenerate
+Input: []
+Arguments: explode(org.apache.spark.sql.catalyst.expressions.UnsafeArrayData@f7cbf29e), false, [explode_day#13907]
+
+(7) PhotonProject
+Input [1]: [explode_day#13907]
+Arguments: [last_day(explode_day#13907) AS month_end#13873]
+
+(8) PhotonShuffleExchangeSink
+Input [1]: [month_end#13873]
+Arguments: SinglePartition
+
+(9) PhotonShuffleMapStage
+Input [1]: [month_end#13873]
+Arguments: EXECUTOR_BROADCAST, [id=#7193]
+
+(10) PhotonShuffleExchangeSource
+Input [1]: [month_end#13873]
+Arguments: false
+
+(11) PhotonBroadcastNestedLoopJoin
+Join type: Inner
+Join condition: ((effective_date#13875 <= month_end#13873) AND (termination_date#13876 > month_end#13873))
+
+(12) PhotonProject
+Input [8]: [state_code#13874, effective_date#13875, termination_date#13876, count#13928L, sum#13930L, sum#13932L, sum#13934L, month_end#13873]
+Arguments: [month_end#13873, state_code#13874, count#13928L, sum#13930L, sum#13932L, sum#13934L]
+
+(13) PhotonGroupingAgg
+Input [6]: [month_end#13873, state_code#13874, count#13928L, sum#13930L, sum#13932L, sum#13934L]
+Arguments: [month_end#13873, state_code#13874], [merge_count(merge count#13928L) AS count#13928L, merge_sum(merge sum#13930L) AS sum#13930L, merge_sum(merge sum#13932L) AS sum#13932L, merge_sum(merge sum#13934L) AS sum#13934L], [count#13928L, sum#13930L, sum#13932L, sum#13934L], [month_end#13873, state_code#13874, count#13928L, sum#13930L, sum#13932L, sum#13934L], false
+
+(14) PhotonShuffleExchangeSink
+Input [6]: [month_end#13873, state_code#13874, count#13928L, sum#13930L, sum#13932L, sum#13934L]
+Arguments: hashpartitioning(month_end#13873, state_code#13874, 16)
+
+(15) PhotonShuffleMapStage
+Input [6]: [month_end#13873, state_code#13874, count#13928L, sum#13930L, sum#13932L, sum#13934L]
+Arguments: ENSURE_REQUIREMENTS, [id=#7202]
+
+(16) PhotonShuffleExchangeSource
+Input [6]: [month_end#13873, state_code#13874, count#13928L, sum#13930L, sum#13932L, sum#13934L]
+Arguments: false
+
+(17) PhotonGroupingAgg
+Input [6]: [month_end#13873, state_code#13874, count#13928L, sum#13930L, sum#13932L, sum#13934L]
+Arguments: [month_end#13873, state_code#13874], [finalmerge_count(merge count#13928L) AS count(1)#13895L, finalmerge_sum(merge sum#13930L) AS sum(policy_units)#13908L, finalmerge_sum(merge sum#13932L) AS sum(building)#13909L, finalmerge_sum(merge sum#13934L) AS sum(contents)#13910L], [count(1)#13895L, sum(policy_units)#13908L, sum(building)#13909L, sum(contents)#13910L], [month_end#13873, state_code#13874, count(1)#13895L, sum(policy_units)#13908L, sum(building)#13909L, sum(contents)#13910L], true
+
+(18) PhotonProject
+Input [6]: [month_end#13873, state_code#13874, count(1)#13895L, sum(policy_units)#13908L, sum(building)#13909L, sum(contents)#13910L]
+Arguments: [month_end#13873, state_code#13874, count(1)#13895L AS active_term_rows#13867L, sum(policy_units)#13908L AS policies_in_force#13868L, sum(building)#13909L AS building_coverage#13869L, sum(contents)#13910L AS contents_coverage#13870L, <execution timestamp omitted> AS run_time#13871]
+
+(19) PhotonShuffleExchangeSink
+Input [7]: [month_end#13873, state_code#13874, active_term_rows#13867L, policies_in_force#13868L, building_coverage#13869L, contents_coverage#13870L, run_time#13871]
+Arguments: rangepartitioning(month_end#13873 ASC NULLS FIRST, state_code#13874 ASC NULLS FIRST, 16)
+
+(20) PhotonShuffleMapStage
+Input [7]: [month_end#13873, state_code#13874, active_term_rows#13867L, policies_in_force#13868L, building_coverage#13869L, contents_coverage#13870L, run_time#13871]
+Arguments: ENSURE_REQUIREMENTS, [id=#7210]
+
+(21) PhotonShuffleExchangeSource
+Input [7]: [month_end#13873, state_code#13874, active_term_rows#13867L, policies_in_force#13868L, building_coverage#13869L, contents_coverage#13870L, run_time#13871]
+Arguments: false
+
+(22) PhotonSort
+Input [7]: [month_end#13873, state_code#13874, active_term_rows#13867L, policies_in_force#13868L, building_coverage#13869L, contents_coverage#13870L, run_time#13871]
+Arguments: [month_end#13873 ASC NULLS FIRST, state_code#13874 ASC NULLS FIRST]
+
+(23) PhotonColumnarToRow
+Input [7]: [month_end#13873, state_code#13874, active_term_rows#13867L, policies_in_force#13868L, building_coverage#13869L, contents_coverage#13870L, run_time#13871]
+
+(24) PhotonResultStage
+Input [7]: [month_end#13873, state_code#13874, active_term_rows#13867L, policies_in_force#13868L, building_coverage#13869L, contents_coverage#13870L, run_time#13871]
+
+(25) AdaptiveSparkPlan
+Output [7]: [month_end#13873, state_code#13874, active_term_rows#13867L, policies_in_force#13868L, building_coverage#13869L, contents_coverage#13870L, run_time#13871]
+Arguments: isFinalPlan=false
+
+
+== Photon Explanation ==
+The query is fully supported by Photon.
+== Optimizer Statistics (table names per statistics state) ==
+  missing = silver_us_policies
+  partial =
+  full    =
+Corrective actions: consider running the following command on all tables with missing or partial statistics
+  ANALYZE TABLE <table-name> COMPUTE STATISTICS FOR ALL COLUMNS

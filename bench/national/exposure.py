@@ -10,7 +10,6 @@ import time
 from datetime import date
 from pathlib import Path
 
-from pyspark.sql import SparkSession
 
 
 MEASURES = ("active_term_rows", "policies_in_force", "building_coverage", "contents_coverage")
@@ -91,6 +90,8 @@ def run_query(spark, name, query, reference, show_plan=False):
 
 
 def main():
+    from pyspark.sql import SparkSession
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("policies", type=Path, help="national NfipPolicies.parquet")
     parser.add_argument("--expected", type=Path, default=Path(__file__).resolve().parents[2]
