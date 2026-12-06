@@ -1,37 +1,74 @@
 # Flood Insurance Data Platform
 
-The national batch loads all **2,731,064 claim records** and **74,778,941 policy terms** in the OpenFEMA v3 release into Databricks Delta tables. The 2023 backfill produced [684 verified state-month rows](docs/national/state_month_2023.csv) across 57 geography codes. Source IDs are checked within each release. The 2023 marts group net payments by state and loss month and measure insured units and coverage at month-end.
+Batch and streaming data pipelines for FEMA's National Flood Insurance Program (NFIP). The batch pipeline measures claim payments by loss month and policy exposure at month-end.
 
-- [Nationwide load and Airflow backfill](docs/national/README.md): stage the source files, load Bronze and Silver, and publish the state-month table.
-- [Nationwide SQL Server marts](docs/national/sqlserver.md): refresh one month at a time with T-SQL and reconcile both marts against the source Parquet.
-- [Nationwide Spark benchmark](bench/national/README.md): grouping terms by state and active month range lowered the median from **8.07 s to 4.34 s** across four warmed trials per plan on the same local compute. Every trial reproduced the independent monthly totals.
+## Architecture
 
-## Additional test results
+```mermaid
+flowchart LR
+    A[OpenFEMA Parquet] --> B[Staged release]
+    B --> C[Databricks Bronze]
+    C --> D[Silver Delta tables]
+    D --> E[Gold state-month reporting]
+    F[Airflow] --> E
+    B --> G[DuckDB staging]
+    G --> H[SQL Server marts]
+    I[Simulated claim events] --> J[Kafka]
+    J --> K[Spark Structured Streaming]
+    K --> L[Local Delta table]
+```
 
-- [Databricks exposure benchmark](bench/national/warehouse.md) compares 36 month-ends across five measured runs per plan. Median execution was 673 ms for the baseline and 700 ms for the grouped query.
-- [Sustained Kafka recovery test](streaming/README.md#sustained-recovery-test) reconciles 3,000,001 accepted IDs after twelve failures during a 31-minute load.
+The SQL Server reporting path and local streaming experiment run separately from the Databricks batch pipeline.
 
-[Build issues and recovery tests](docs/quality/build-issues.md)
+## Results
 
-## Florida pilot
+| Check | Recorded result |
+| --- | --- |
+| Nationwide batch | 2,731,064 claims and 74,778,941 policy terms |
+| 2023 reporting | 684 verified state-month rows across 57 geography codes |
+| Local Spark exposure benchmark | 8.07 s to 4.34 s median, 46% reduction |
+| Databricks Photon benchmark | 673 ms baseline, 700 ms grouped; no speedup |
+| Sustained Kafka recovery | 3,000,001 accepted unique IDs, 12 injected faults, zero missing or duplicate accepted IDs |
 
-A Florida condominium contract can cover multiple units. In December 2023 the NFIP extract contains 1,115,731 active Florida contract rows covering 1,752,488 insured units. The exposure mart keeps both counts and sums coverage once per contract. The claims mart groups net building, contents and increased-cost-of-compliance payments by the month of loss.
+## Repository layout
 
-The [Florida profile](docs/profile/florida-2023/README.md) uses OpenFEMA v3 Parquet files and includes policy terms that started before 2023. To reproduce it from the repository root:
+| Directory | Purpose |
+| --- | --- |
+| scripts/ | Download, stage and reconcile source releases |
+| databricks/ | Bronze and Silver loads, Delta merges and reporting |
+| airflow/ | Databricks job orchestration and backfills |
+| sql/ | SQL Server marts and independent reference queries |
+| streaming/ | Kafka producer, Spark consumer and recovery tests |
+| bench/ | Spark and Databricks exposure benchmarks |
+| docs/ | Profiles, verification results and engineering notes |
+
+## Run the batch pipeline
+
+Use Python with uv, Docker for local services, and a Databricks workspace for the cloud batch. From the repository root:
 
 ```sh
 uv run --locked python scripts/download.py
-uv run --locked python scripts/profile.py
-uv run --locked python scripts/stage_florida.py
+uv run --locked python scripts/stage_national.py
 ```
 
-The download requires about 2.63 GB. The profile records the source ETags and produces independent monthly references in DuckDB.
+The source download requires about 2.63 GB. Copy `.env.example` to `.env` and fill in the Databricks host and token before staging. Set the job IDs after creating the jobs. SQL Server uses a separate local password as described in its setup guide.
 
-- [Databricks batch](databricks/README.md): load 10,300 claims and 2,198,643 policy terms into Bronze and Silver Delta tables. Replaying the same release inserted and updated zero Silver rows. IDs have been checked within this release.
-- [SQL Server marts](sql/server/README.md): load the same staged fields into columnstore tables and refresh a state-month with T-SQL. All 12 months reconciled to the profile, including $661,929,613.17 in net payments for 2023 losses.
-- [Airflow backfill](airflow/README.md): submit one calendar month to a Databricks job over Silver. Airflow previewed all 12 intervals. The February cloud run verified the persisted Delta row against the reference.
-- [Spark benchmark](bench/README.md): compare three exposure queries on the same Florida Parquet. Grouping terms with identical effective and termination dates before the calendar join reduced median local runtime from 1.617 s to 1.459 s in six trials per plan.
+Follow the [national load and reporting guide](docs/national/README.md) to stage a release, run the notebooks and publish the reporting year through Airflow. The [SQL Server guide](docs/national/sqlserver.md) covers the separate T-SQL implementation and monthly refreshes.
 
-## Simulated claim stream
+## Streaming and recovery
 
-The [streaming experiment](streaming/README.md) uses a separate Kafka topic, Spark Structured Streaming and a local Delta table. The producer sent 1,050,059 records, including repeated IDs and a deliberately late event. Spark used a two-hour watermark. Two injected exceptions interrupted the first microbatch on either side of its Delta commit. The recovery and scale checks found zero missing, duplicate or unexpected IDs. The [run output](streaming/recovery-result.json) records the failures, watermark and exact ID counts.
+The [streaming guide](streaming/README.md) describes the local Kafka and Spark setup. Events are synthetic. Spark uses a two-hour event-time watermark, event-ID deduplication and a persistent checkpoint. The sustained test reconciles accepted IDs after failures before and after Delta commits, driver termination and broker restarts.
+
+## Performance and validation
+
+- [Local Spark benchmark](bench/national/README.md): policy interval pre-aggregation and independent monthly reconciliation.
+- [Databricks SQL benchmark](bench/national/warehouse.md): controlled comparison on a Photon warehouse, where pre-aggregation did not improve runtime.
+- [National reporting results](docs/national/gold_verification.json): reconciliation of all eight reporting measures.
+- [Streaming recovery results](streaming/sustained-result.json): exact ID audit and recovery timings.
+- [Build issues](docs/quality/build-issues.md): boundary conditions and recovery checks.
+
+## Florida pilot
+
+The [Florida profile](docs/profile/florida-2023/README.md) establishes the reporting rules. Active contract counts and insured unit counts are separate measures; coverage is counted once per contract. Claim payments are grouped by loss month, not disbursement month.
+
+The pilot includes [Delta replay verification](databricks/README.md), [SQL Server marts](sql/server/README.md), [monthly Airflow backfill](airflow/README.md) and [local exposure benchmarks](bench/README.md).

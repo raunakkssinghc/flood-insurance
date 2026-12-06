@@ -18,6 +18,6 @@ On this 2X-Small Photon warehouse running Databricks SQL 2026.47, grouping took 
 
 The [trial results](../../docs/national/warehouse_benchmark.json) include the shuffle-read counter from the settled query history for all twelve statements.
 
-The two physical plans show the operators Databricks selected. [Baseline plan](plans/baseline.txt) and [grouped plan](plans/grouped.txt)
+The plan excerpts show the operators Databricks selected. Each excerpt omits the wall-clock literal projected as `run_time`. [Baseline plan](plans/baseline.txt) and [grouped plan](plans/grouped.txt)
 
 The raw folder under `data/benchmarks/warehouse-<UTC run time>/` contains the SQL, both `EXPLAIN FORMATTED` physical plans, the statement results, DuckDB reference and warehouse configuration. `history-api.json` holds per-query counters. `verified.json` records trial timings and medians. If only history retrieval needs a retry, pass that folder to `--metrics-only`. The [single-year local benchmark](README.md) uses a different period and engine.

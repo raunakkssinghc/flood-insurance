@@ -8,7 +8,7 @@ Airflow supplies a UTC calendar month as a start-inclusive, end-exclusive interv
 
 1. Load the source release with the Florida batch. The DAG defaults to the profiled release `23ebe790d5401656`.
 2. Import [monthly_backfill.py](../databricks/monthly_backfill.py) into Databricks as a Python notebook. Replace the notebook path in [databricks_job.json](databricks_job.json) with its workspace path. Create the job using the Jobs 2.2 create endpoint or use the same settings in the workspace UI. Select serverless compute for the notebook task. The job identity needs read access to both Silver tables and permission to create or merge into the monthly table.
-3. Set these keys in the repository's ignored `.env`. Use the Databricks job ID returned at creation. If you are using the workspace from the February verification, its existing job ID is `1048034721804460`.
+3. Set these keys in the repository's ignored `.env`. Use the Databricks job ID returned at creation.
 
    ```dotenv
    DATABRICKS_HOST=<workspace hostname>

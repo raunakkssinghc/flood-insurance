@@ -6,8 +6,8 @@
 |---|---:|
 | Backfill | 1 |
 | Exposure calculation | 2 |
-| Spark performance | 1 |
-| Recovery test | 1 |
+| Spark performance | 2 |
+| Recovery test | 2 |
 
 ## Backfill
 
@@ -28,8 +28,11 @@
 |---|---|---|---|
 | SP-01 | Month-end exposure query | A running sum barely changed the Florida median, from 1.617 s to 1.611 s. Grouping terms by effective and termination dates took 1.459 s. [Florida trials](../../bench/README.md) | For the national query, group terms by state and active month range before the calendar join. Median runtime fell from 8.07 s to 4.34 s. All four measures matched DuckDB. [National trials](../../bench/national/README.md) |
 
+| SP-02 | Databricks Photon warehouse | Grouping did not improve the 36-month query: median execution was 673 ms baseline and 700 ms grouped. | Retain the baseline for this warehouse workload. Both plans matched all 2,021 reference rows. [Warehouse trials](../../bench/national/warehouse.md) |
+
 ## Recovery test
 
 | ID | Source | Detail | Resolution |
 |---|---|---|---|
 | ST-01 | Kafka to Delta | Two injected exceptions interrupted the first microbatch, one before the Delta write and one after the commit but before Spark recorded completion. | Resume from the same checkpoint and reuse the topic and batch ID for the Delta transaction. After replay and bulk catch-up, each of the 1,000,052 expected IDs appeared once, with zero unexpected IDs. [Test procedure](../../streaming/README.md) and [run output](../../streaming/recovery-result.json) |
+| ST-02 | Sustained Kafka load | Twelve injected failures occurred while the producer was active, including driver termination and broker restarts. | Reuse the checkpoint and audit accepted IDs. All 3,000,001 expected IDs appeared once, with zero missing, duplicate or unexpected IDs. [Sustained results](../../streaming/sustained-result.json) |
