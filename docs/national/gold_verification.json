@@ -70,7 +70,6 @@
   "policy_units_months": 57931018,
   "state_month_mismatches": 0,
   "exposure_reference": "docs/national/benchmark_reference.csv",
-  "databricks_run_id": 582521037665653,
   "airflow_dag": "national_reporting",
   "airflow_run": "verified_release_23ebe790d5401656_2023",
   "airflow_state": "success",

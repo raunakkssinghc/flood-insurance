@@ -20,6 +20,18 @@ flowchart LR
 
 The SQL Server reporting path and local streaming experiment run separately from the Databricks batch pipeline.
 
+## Stack
+
+| Layer | Tools |
+| --- | --- |
+| Ingestion | Python, OpenFEMA Parquet, DuckDB |
+| Cloud batch | Databricks, PySpark, Delta Lake |
+| Reporting | SQL Server 2022, T-SQL, columnstore indexes |
+| Orchestration | Apache Airflow 3.1.7 |
+| Local streaming | Kafka (Confluent Platform 7.8), Spark 3.5.8, Delta Lake 3.3.2 |
+| Validation | DuckDB reference queries, reconciliation scripts |
+| Local environment | Docker Compose, Python, uv |
+
 ## Results
 
 | Check | Recorded result |
@@ -72,3 +84,7 @@ The [streaming guide](streaming/README.md) describes the local Kafka and Spark s
 The [Florida profile](docs/profile/florida-2023/README.md) establishes the reporting rules. Active contract counts and insured unit counts are separate measures; coverage is counted once per contract. Claim payments are grouped by loss month, not disbursement month.
 
 The pilot includes [Delta replay verification](databricks/README.md), [SQL Server marts](sql/server/README.md), [monthly Airflow backfill](airflow/README.md) and [local exposure benchmarks](bench/README.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

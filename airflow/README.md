@@ -47,6 +47,6 @@ In Databricks, inspect the completed task's notebook output for the persisted ro
 
 ## Verification
 
-Airflow 3.1.7 imported the DAG with no errors and previewed exactly 12 monthly intervals for 2023. The February backfill completed both tasks on the first attempt, and Databricks job run `98653042726015` inserted one row and read it back from Delta. Every value matched the checked-in February references, including 34 claims, $8,272.19 paid for buildings, $526.02 paid for contents, 1,085,766 active terms, and 1,711,121 policies in force.
+Airflow 3.1.7 imported the DAG with no errors and previewed exactly 12 monthly intervals for 2023. The February backfill completed both tasks on the first attempt, and the Databricks job inserted one row and read it back from Delta. Every value matched the checked-in February references, including 34 claims, $8,272.19 paid for buildings, $526.02 paid for contents, 1,085,766 active terms, and 1,711,121 policies in force.
 
 The same notebook query, run locally against the staged Parquet files, matched the CSVs for all 12 months. February's coverage included 4,885 terms that began on February 28 and excluded 5,212 terms that ended that day. February was the only cloud backfill executed for this check. [Verification output](february-2023-verification.json)

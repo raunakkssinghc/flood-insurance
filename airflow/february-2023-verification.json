@@ -12,9 +12,6 @@
     }
   },
   "databricks": {
-    "job_id": 1048034721804460,
-    "run_id": 98653042726015,
-    "task_run_id": 1120790887776885,
     "result_state": "SUCCESS",
     "table": "workspace.flood_insurance.monthly_fl23",
     "row": {

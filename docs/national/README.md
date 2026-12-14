@@ -40,4 +40,4 @@ docker compose --env-file .env -f airflow/national-compose.yml exec airflow airf
 
 The job publishes the year to `workspace.flood_insurance.gold_us_state_month` and reads the rows back. Check its notebook result with `uv run --locked python scripts/verify_national_gold.py <result.json>`. The verifier checks the full set of state-month keys and all eight measures against the local references.
 
-The 2023 run published [684 state-month rows](state_month_2023.csv). All eight measures matched their references for every row, including the twelve Florida rows from the pilot. The [verification record](gold_verification.json) identifies the Airflow and Databricks runs.
+The 2023 run published [684 state-month rows](state_month_2023.csv). All eight measures matched their references for every row, including the twelve Florida rows from the pilot. The [verification record](gold_verification.json) records the reconciliation and orchestration results.
